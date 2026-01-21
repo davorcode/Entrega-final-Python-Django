@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+    <h1>Mi Blog en Django</h1>
+
+<nav>
+    <a href="{% url 'inicio' %}">Inicio</a>
+    <a href="{% url 'about' %}">About</a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'post_create' %}">Nuevo Post</a>
+        <a href="{% url 'logout' %}">Logout</a>
+        <a href="{% url 'editar_perfil' %}">Editar Perfil</a>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Signup</a>
+    {% endif %}
+</nav>
+<form action="{% url 'buscar_post' %}" method="get" style="display:inline;">
+    <input type="text" name="titulo" placeholder="Buscar post...">
+    <button type="submit">🔍</button>
+</form>
+
+<hr>
+
+
+<div>
+    <h1 class= "text-center mb-4">
+        {%block content_title %}
+        {% endblock content_title %}
+    </h1>
+</div>
+
+    {% block content %}{% endblock %}
+<ul>
+    {% if user.is_authenticated %}
+        <li>
+            Hola {{ user.username }} |
+            <a href="{% url 'logout' %}">Logout</a>
+        </li>
+    {% else %}
+        <li>
+            <a href="{% url 'login' %}">Login</a>
+        </li>
+    {% endif %}
+</ul>
+
+</body>
+</html>
+
+

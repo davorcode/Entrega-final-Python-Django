@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle del Post{% endblock %}
+
+{% block content_title %}
+{{ post.titulo }}
+{% endblock content_title %}
+
+{% block content %}
+
+<p>
+    <strong>Publicado el:</strong>
+    {{ post.fecha_publicacion|date:"d/m/Y H:i" }}
+</p>
+
+<p>
+    <strong>Autor:</strong> {{ post.autor }}
+</p>
+
+<p>
+    <strong>Categoría:</strong> {{ post.categoria }}
+</p>
+
+{% if post.imagen %}
+    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="max-width: 400px;">
+{% endif %}
+
+<hr>
+
+<p>{{ post.contenido }}</p>
+
+<br>
+
+<a href="{% url 'post_list' %}">Volver al listado</a>
+
+{% if user.is_authenticated and post.autor == user %}
+    | <a href="{% url 'post_update' post.pk %}">Editar</a>
+    | <a href="{% url 'post_delete' post.pk %}">Borrar</a>
+{% endif %}
+
+{% endblock %}
+

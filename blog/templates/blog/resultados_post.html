@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Buscar Post</h2>
+
+<form method="get">
+    {{ form.as_p }}
+    <button type="submit">Buscar</button>
+</form>
+
+<hr>
+
+{% if resultados %}
+    <ul>
+    {% for post in resultados %}
+        <li>
+            <a href="{% url 'post_detail' post.pk %}">
+                {{ post.titulo }}
+            </a>
+            — {{ post.autor }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No se encontraron resultados.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content_title %}
+Mi Perfil
+{% endblock %}
+
+{% block content %}
+
+<div style="display:flex; gap:30px; align-items:flex-start;">
+
+    <div style="text-align:center;">
+        {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}"
+                 style="width:180px; height:180px; object-fit:cover; border-radius:50%; border:3px solid #444;">
+        {% else %}
+            <div style="width:180px; height:180px; border-radius:50%; background:#ddd;
+                        display:flex; align-items:center; justify-content:center;">
+                Sin avatar
+            </div>
+        {% endif %}
+    </div>
+
+    <div>
+        <p><strong>Usuario:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+
+        <p><strong>Bio:</strong></p>
+        <p style="max-width:400px;">
+            {{ user.profile.bio|default:"No hay biografía todavía." }}
+        </p>
+
+        <br>
+
+        <a href="{% url 'editar_perfil' %}">✏️ Editar perfil</a>
+    </div>
+
+</div>
+
+{% endblock %}
