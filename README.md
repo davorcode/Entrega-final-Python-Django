@@ -1,31 +1,20 @@
-# TuPrimeraPagina Davor Plisich
+# Blog en Django
 
-## Descripción
-Proyecto web desarrollado con Django utilizando el patrón MVT (Model - View - Template).
-El sitio simula un blog donde se pueden crear autores, categorías y posts, además de buscar posts en su correspondiente BD
+Proyecto final desarrollado con Django.
 
 ## Funcionalidades
-- Página de inicio
-- Crear autores
-- Crear categorías
-- Crear posts
-- Buscar posts por título
+- Registro y login de usuarios
+- Creación, edición y eliminación de posts
+- Perfil de usuario con avatar
+- Categorías
+- Búsqueda de posts
+- Panel de administración
+- Internacionalización en español
 
-## Modelos
-- Autor
-- Categoria
-- Post
-
-## Orden recomendado para probar la web
-1. Crear un autor
-2. Crear una categoría
-3. Crear un post
-4. Buscar un post desde el buscador
-
-## Tecnologías utilizadas
+## Tecnologías
 - Python
 - Django
-- HTML
-- Git y GitHub
+- SQLite
+
 
 
